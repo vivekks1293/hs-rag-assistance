@@ -1,0 +1,14 @@
+[
+  {
+    "document_name": "rag_sample_note.txt",
+    "hash": "0d2677c3205b194db0829f9b9326c27ac135d0bc9d66bbb4bbde8ba7156dacca",
+    "chunks": 9,
+    "indexed_at": "2026-05-20 16:47:14.860255"
+  },
+  {
+    "document_name": "rag_healthcare_note.txt",
+    "hash": "a4f6dc9eb4351fcc7f71225d5a70aafd581c16ce459ac89e263d3c92ed1e842d",
+    "chunks": 7,
+    "indexed_at": "2026-05-20 16:57:34.179899"
+  }
+]

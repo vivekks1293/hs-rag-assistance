@@ -1,0 +1,20 @@
+
+Angular is a frontend framework developed by Google.
+
+Angular applications are built using components,
+services,
+modules,
+and dependency injection.
+
+Angular Signals improve reactivity and simplify state management.
+
+RxJS is commonly used for asynchronous programming in Angular applications.
+
+Standalone components reduce module complexity
+and simplify Angular project architecture.
+
+Angular applications often communicate with backend APIs
+using HttpClient services.
+
+FastAPI is a lightweight Python backend framework
+commonly used with Angular applications.

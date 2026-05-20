@@ -1,0 +1,27 @@
+Retrieval-Augmented Generation (RAG) is an AI architecture
+that combines information retrieval with large language models.
+
+Instead of relying only on pretrained knowledge,
+RAG systems retrieve relevant external documents before generating responses.
+
+This approach improves factual accuracy,
+reduces hallucinations,
+and allows AI systems to use updated knowledge bases.
+
+A typical RAG pipeline includes:
+document loading,
+text chunking,
+embedding generation,
+vector database indexing,
+retrieval,
+and response generation.
+
+FAISS is a commonly used vector database for semantic similarity search.
+
+Embeddings convert text into high-dimensional vectors
+that preserve semantic meaning.
+
+Chunking is important because smaller chunks improve retrieval relevance.
+However, chunks that are too small may lose context.
+
+Good retrieval quality is often more important than using a larger language model.

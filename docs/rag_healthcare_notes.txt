@@ -1,0 +1,21 @@
+Henry Schein is a healthcare solutions company
+that supports dental and medical professionals with products,
+technology, and operational services.
+
+Healthcare knowledge assistants can help providers
+quickly access policies, treatment workflows,
+product documentation, and compliance information.
+
+AI-powered retrieval systems are useful in healthcare
+because medical information changes frequently.
+
+RAG systems allow organizations to use private documents
+without retraining large language models.
+
+Patient-sensitive information should not be exposed to external systems.
+Enterprise AI systems must support secure document handling
+and access control mechanisms.
+
+Medical assistants built with RAG architectures
+can reduce search time for clinicians
+and improve access to operational knowledge.
