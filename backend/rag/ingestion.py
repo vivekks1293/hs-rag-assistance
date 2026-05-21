@@ -1,10 +1,10 @@
 import os
-from loader import load_document
-from splitter import split_documents
-from embedder import add_documents_to_vectorstore
-from hashing import generate_document_hash
+from rag.loader import load_document
+from rag.splitter import split_documents
+from rag.embedder import add_documents_to_vectorstore
+from rag.hashing import generate_document_hash
 
-from metadata_store import(
+from rag.metadata_store import(
     document_exists,
     register_document
 )

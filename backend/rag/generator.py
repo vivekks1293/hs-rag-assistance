@@ -1,11 +1,24 @@
 import json
+import os
+import json
 from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
-from retreiver import retrieve_documents
+from rag.retreiver import retrieve_documents
 
-with open("../../config.json", 'r') as f:
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+CONFIG_PATH = os.path.join(
+    BASE_DIR,
+    "..",
+    "..",
+    "config.json"
+)
+
+CONFIG_PATH = os.path.abspath(CONFIG_PATH)
+
+with open(CONFIG_PATH, "r") as f:
     config = json.load(f)
-
 
 llm_config = config["openai"]
 

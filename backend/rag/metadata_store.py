@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime
 
-METADATA_PATH = './metadata/indexed_documents.json'
+METADATA_PATH = 'rag/metadata/indexed_documents.json'
 
 def load_metadata():
 
