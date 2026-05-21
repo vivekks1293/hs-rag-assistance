@@ -4,3 +4,5 @@ _pycache_/
 .env
 dist/
 config.json
+backend/data
+backend/vectorstore
