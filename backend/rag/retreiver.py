@@ -4,7 +4,12 @@ from dotenv import load_dotenv
 
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
+import time
+from rag.retriever_by_keyword import BM25Retriever
 
+
+SIMILARITY_THRESHOLD = 1.2
+TOP_K = 5
 
 # Load environment variables
 load_dotenv()
@@ -49,6 +54,58 @@ def get_retriever(k: int = 4):
     return retriever
 
 
+def run_retrieval_pipeline(question: str, TOP_k: int = 5):
+    start_time = time.time()
+
+    vector_store = load_vectorstore()
+
+    result_similarity_search = retreive_simlarity_search(question, TOP_k)
+    result_keyword_search = retreive_doc_by_keyword(question, TOP_k)
+
+    filtered_chunks_similarity = []
+
+    for doc, score in result_similarity_search:
+        if score <= SIMILARITY_THRESHOLD:
+            filtered_chunks_similarity.append({
+                "content": doc.page_content,
+                "metadata": doc.metadata,
+                "score": float(score)
+            })
+
+    retrieval_time = round(time.time() - start_time, 3)
+
+    if not filtered_chunks_similarity:
+        return {
+            "answer": "No relevant information found.",
+            "sources": [],
+            "retrieval_time": retrieval_time
+        }
+    
+    combined_results = filtered_chunks_similarity + result_keyword_search
+
+    unique_chunks = {}
+
+    for chunk in combined_results:
+
+        content = chunk["content"]
+
+        if content not in unique_chunks:
+            unique_chunks[content] = chunk
+
+    final_chunks = list(unique_chunks.values())
+
+    # build final chunks
+    context = "\n".join(
+        [chunk["content"] for chunk in final_chunks]
+    )
+
+    return {
+        "context": context,
+        "chunks": filtered_chunks_similarity,
+        "retrieval_time": retrieval_time
+    }
+
+
 def retrieve_documents(
     query: str,
     k: int = 4
@@ -59,3 +116,24 @@ def retrieve_documents(
     results = retriever.invoke(query)
 
     return results
+
+def retreive_doc_by_keyword(question, k):
+    vector_store = load_vectorstore()
+    all_docs = vector_store.docstore._dict.values()
+    all_docs = list(all_docs)
+    bm25_retriever = BM25Retriever(all_docs)
+    keyword_results = bm25_retriever.retrieve(
+        question,
+        top_k=k
+    )
+    return keyword_results
+
+def retreive_simlarity_search(question, k):
+    vector_store = load_vectorstore()
+
+    result_similarity_search = vector_store.similarity_search_with_score(
+        question,
+        k=k
+    )
+
+    return result_similarity_search

@@ -3,7 +3,7 @@ import os
 import json
 from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
-from rag.retreiver import retrieve_documents
+from rag.retreiver import (retrieve_documents, run_retrieval_pipeline)
 
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -59,24 +59,25 @@ def build_context(documents):
     return context
 
 def generate_response(query: str):
-    documents = retrieve_documents(query)
-    context = build_context(documents)
+    result = run_retrieval_pipeline(query)
     prompt = prompt_template.invoke(
         {
-            "context": context,
+            "context": result['context'],
             "question": query
         }
     )
 
     print("\nRETRIEVED CONTEXT:\n")
-    print(context)
+    print(result['context'])
 
     response = llm.invoke(prompt)
-
+    print(result)
     return {
-        "answer": response.content,
-        "sources": [
-            doc.metadata
-            for doc in documents
-        ]
-    } 
+    "answer": response.content,
+    "sources": list(
+        set(
+            doc["metadata"]["source"]
+            for doc in result["chunks"]
+            )
+        )
+    }
