@@ -67,11 +67,7 @@ def generate_response(query: str):
         }
     )
 
-    print("\nRETRIEVED CONTEXT:\n")
-    print(result['context'])
-
     response = llm.invoke(prompt)
-    print(result)
     return {
     "answer": response.content,
     "sources": list(

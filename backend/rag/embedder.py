@@ -54,10 +54,7 @@ def get_embeddings():
 def add_documents_to_vectorstore(documents, save_path: str = "vectorstore/faiss_index"):
     embeddings = get_embeddings()
     if not os.path.exists(save_path):
-        print("creating vector....")
         return build_vector_store(documents, save_path)
-    
-    print("Loading vector")
 
     vectorstore = FAISS.load_local(
         save_path, embeddings, allow_dangerous_deserialization=True
@@ -65,6 +62,5 @@ def add_documents_to_vectorstore(documents, save_path: str = "vectorstore/faiss_
 
     vectorstore.add_documents(documents)
     vectorstore.save_local(save_path)
-    print("Vector stored saved successfully")
     return vectorstore
 

@@ -45,5 +45,4 @@ def register_document(
             "chunks": chunk_count,
             "indexed_at": str(datetime.utcnow())
         })
-    print(metadata)
     save_metadata(metadata)

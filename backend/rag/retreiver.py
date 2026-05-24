@@ -6,6 +6,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 import time
 from rag.retriever_by_keyword import BM25Retriever
+from rag.reranker import rerank_chunks
 
 
 SIMILARITY_THRESHOLD = 1.2
@@ -61,7 +62,7 @@ def run_retrieval_pipeline(question: str, TOP_k: int = 5):
 
     result_similarity_search = retreive_simlarity_search(question, TOP_k)
     result_keyword_search = retreive_doc_by_keyword(question, TOP_k)
-
+    
     filtered_chunks_similarity = []
 
     for doc, score in result_similarity_search:
@@ -83,6 +84,7 @@ def run_retrieval_pipeline(question: str, TOP_k: int = 5):
     
     combined_results = filtered_chunks_similarity + result_keyword_search
 
+
     unique_chunks = {}
 
     for chunk in combined_results:
@@ -93,6 +95,7 @@ def run_retrieval_pipeline(question: str, TOP_k: int = 5):
             unique_chunks[content] = chunk
 
     final_chunks = list(unique_chunks.values())
+    final_chunks = rerank_chunks(question, final_chunks, TOP_k)
 
     # build final chunks
     context = "\n".join(

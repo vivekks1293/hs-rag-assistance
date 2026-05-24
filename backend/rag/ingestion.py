@@ -46,8 +46,6 @@ def ingest_document(path: str):
         chunk_count=len(chunks) 
     )
 
-    print("Document indexed successfully")
-
     return {
         "status": "success",
         "documents_loaded": len(documents),
