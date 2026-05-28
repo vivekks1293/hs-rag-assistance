@@ -1,6 +1,6 @@
 from langchain_core.documents import Document
 
-from embedder import build_vector_store
+from backend.rag.ingestion.embedder import build_vector_store
 
 
 docs = [

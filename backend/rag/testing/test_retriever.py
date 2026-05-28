@@ -1,4 +1,4 @@
-from retreiver import retrieve_documents
+from backend.rag.retrieval.retreiver import retrieve_documents
 
 
 query = "What is RAG?"

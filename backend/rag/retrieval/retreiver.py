@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 import time
-from rag.retriever_by_keyword import BM25Retriever
-from rag.reranker import rerank_chunks
+from rag.retrieval.retriever_by_keyword import BM25Retriever
+from rag.retrieval.reranker import rerank_chunks
 
 
 SIMILARITY_THRESHOLD = 1.2

@@ -1,10 +1,10 @@
 import os
-from rag.loader import load_document
-from rag.splitter import split_documents
-from rag.embedder import add_documents_to_vectorstore
-from rag.hashing import generate_document_hash
+from rag.ingestion.loader import load_document
+from rag.ingestion.splitter import split_documents
+from rag.ingestion.embedder import add_documents_to_vectorstore
+from rag.ingestion.hashing import generate_document_hash
 
-from rag.metadata_store import(
+from rag.storage.metadata_store import(
     document_exists,
     register_document
 )
@@ -52,6 +52,3 @@ def ingest_document(path: str):
         "chunks_created": len(chunks),
         "path": path
     }
-
-
-    

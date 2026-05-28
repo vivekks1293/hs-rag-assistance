@@ -1,4 +1,4 @@
-from rag.generator import generate_response
+from backend.rag.generation.generator import generate_response
 
 
 query = "What to know about henry schein"

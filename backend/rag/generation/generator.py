@@ -3,7 +3,7 @@ import os
 import json
 from langchain_openai import ChatOpenAI
 from langchain.prompts import ChatPromptTemplate
-from rag.retreiver import (retrieve_documents, run_retrieval_pipeline)
+from rag.retrieval.retreiver import (retrieve_documents, run_retrieval_pipeline)
 from rag.memory.memory_manager import (
     add_message, get_history
 )
@@ -16,6 +16,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG_PATH = os.path.join(
     BASE_DIR,
+    "..",
     "..",
     "..",
     "config.json"

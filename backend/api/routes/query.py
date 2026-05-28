@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from rag.generator import generate_response
+from rag.generation.generator import generate_response
 
 router = APIRouter()
 

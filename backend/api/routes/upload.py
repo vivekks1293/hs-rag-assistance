@@ -1,7 +1,7 @@
 import os 
 import shutil
 from fastapi import APIRouter, UploadFile, File, HTTPException
-from rag.ingestion import ingest_document
+from rag.ingestion.ingestion import ingest_document
 
 
 router = APIRouter(
@@ -11,6 +11,7 @@ router = APIRouter(
 
 UPLOAD_DIR = "Data/uploaded_docs"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
+
 
 @router.post("/upload")
 async def upload_document(file:UploadFile = File(...)):

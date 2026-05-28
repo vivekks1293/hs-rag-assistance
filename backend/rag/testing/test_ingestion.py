@@ -1,4 +1,4 @@
-from ingestion import ingest_document
+from backend.rag.ingestion.ingestion import ingest_document
 
 
 result = ingest_document(
