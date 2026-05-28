@@ -7,7 +7,7 @@ model = CrossEncoder(
 
 def rerank_chunks(question, chunks, top_k = 5):
     pairs = []
-    print(f"mainchunks: {len(chunks)}")
+    # print(f"mainchunks: {len(chunks)}")
     for chunk in chunks:
         pairs.append([
             question,
@@ -18,7 +18,7 @@ def rerank_chunks(question, chunks, top_k = 5):
 
     reranked_chunks = []
 
-    print(f"chunks: {chunks}")
+    # print(f"chunks: {chunks}")
     
     for chunk, score in zip(chunks, scores):
         chunk["rerank_score"] = float(score)

@@ -77,8 +77,9 @@ def run_retrieval_pipeline(question: str, TOP_k: int = 5):
 
     if not filtered_chunks_similarity:
         return {
-            "answer": "No relevant information found.",
-            "sources": [],
+            "status": 0,
+            "context": "",
+            "chunks": [],
             "retrieval_time": retrieval_time
         }
     
@@ -103,6 +104,7 @@ def run_retrieval_pipeline(question: str, TOP_k: int = 5):
     )
 
     return {
+        "status": 1,
         "context": context,
         "chunks": filtered_chunks_similarity,
         "retrieval_time": retrieval_time
